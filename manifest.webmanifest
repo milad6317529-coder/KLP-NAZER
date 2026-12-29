@@ -1,30 +1,41 @@
 {
   "id": "./",
-  "name": "KLP Loading Observer",
-  "short_name": "KLP Observer",
-  "description": "گزارش میدانی بارگیری ناظر",
+  "name": "KLP | ناظر بارگیری",
+  "short_name": "KLP ناظر",
+  "description": "سامانه ناظر بارگیری KLP",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f2f6f8",
-  "theme_color": "#17374a",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#03192d",
+  "theme_color": "#063b58",
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/maskable-512.png",
+      "src": "./icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
