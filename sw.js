@@ -1,9 +1,9 @@
 /* KLP QC v38: app shell only. No API or user-data interception. */
-const RELEASE = 'observer2-64c1517238e4';
+const RELEASE = 'observer2-pwa-install-20261229-1';
 const BASE = self.registration.scope;
 const PREFIX = 'klp-observer-shell:' + BASE + ':';
 const CACHE = PREFIX + RELEASE;
-const CORE = ['index.html','pwa.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png','icons/maskable-512.png'].map(p=>new URL(p,BASE).href);
+const CORE = ['index.html','pwa.js','manifest.webmanifest','favicon.ico','favicon.svg','icon-192.png','icon-512.png','apple-touch-icon.png','icon-maskable-192.png','icon-maskable-512.png'].map(p=>new URL(p,BASE).href);
 const PAGE = CORE[0];
 const CDN = [];
 function timedFetch(req,ms=3500){const ac=new AbortController();const timer=setTimeout(()=>ac.abort(),ms);return fetch(req,{signal:ac.signal}).finally(()=>clearTimeout(timer));}
@@ -14,7 +14,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   const responses=await Promise.all(CORE.map(async url=>{
     const r=await fetch(new Request(url,{cache:'reload'}));
     if(!r.ok)throw new Error('Core asset unavailable: '+url);
-    if(url===PAGE && !(await r.clone().text()).includes('id="klpPwaPanel"'))throw new Error('Wrong app page');
+    if(url===PAGE && !(await r.clone().text()).includes('id="klpPwaInstall"'))throw new Error('Wrong app page');
     return [url,r];
   }));
   await Promise.all(responses.map(([url,r])=>cache.put(url,r)));
